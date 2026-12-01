@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unpri.charactermanager.view.CharacterController"
+            prefWidth="900.0"
+            prefHeight="600.0"
+            style="-fx-background-color: #0f172a;">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0"
+              style="-fx-background-color: #1e293b;">
+
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+
+            <Label text="Character Manager v0.7"
+                   style="-fx-font-size: 18px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #f8fafc;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="averageLevelLabel"
+                   text="Rata-rata Level: 0.0"
+                   style="-fx-text-fill: #38bdf8;
+                          -fx-font-weight: bold;"/>
+
+            <Label fx:id="countLabel"
+                   text="0 / 12 karakter"
+                   style="-fx-text-fill: #f8fafc;
+                          -fx-font-weight: bold;"/>
+
+        </HBox>
+    </top>
+
+    <!-- FORM -->
+    <left>
+        <VBox spacing="10.0"
+              prefWidth="290.0"
+              style="-fx-background-color: #1e293b;
+                     -fx-border-color: #334155;
+                     -fx-border-width: 0 1 0 0;">
+
+            <padding>
+                <Insets top="18" right="18" bottom="18" left="18"/>
+            </padding>
+
+            <Label text="Tambah Karakter Baru"
+                   style="-fx-font-size: 16px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #f8fafc;"/>
+
+            <Label text="Nama Karakter"
+                   style="-fx-text-fill: #cbd5e1;"/>
+
+            <TextField fx:id="nameField"
+                       promptText="Masukkan nama karakter..."
+                       onAction="#handleSave"/>
+
+            <Label text="Tipe Karakter"
+                   style="-fx-text-fill: #cbd5e1;"/>
+
+            <ComboBox fx:id="typeCombo"
+                      maxWidth="Infinity"/>
+
+            <Label text="Level (MAGE maks. 60)"
+                   style="-fx-text-fill: #cbd5e1;"/>
+
+            <Spinner fx:id="levelSpinner"
+                     editable="true"
+                     maxWidth="Infinity"/>
+
+            <Label text="Mana"
+                   style="-fx-text-fill: #cbd5e1;"/>
+
+            <Spinner fx:id="manaSpinner"
+                     editable="true"
+                     maxWidth="Infinity"/>
+
+            <Label fx:id="messageLabel"
+                   text=" "
+                   wrapText="true"
+                   minHeight="35"
+                   style="-fx-font-size: 12px;"/>
+
+            <HBox spacing="10">
+
+                <Button text="Simpan"
+                        onAction="#handleSave"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        style="-fx-background-color: #2563eb;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button text="Reset"
+                        onAction="#handleReset"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        style="-fx-background-color: #475569;
+                               -fx-text-fill: white;"/>
+
+            </HBox>
+
+        </VBox>
+    </left>
+
+    <!-- CHARACTER LIST -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: #0f172a;
+                           -fx-background-color: #0f172a;">
+
+            <content>
+                <VBox fx:id="cardsBox"
+                      spacing="10.0"
+                      fillWidth="true"
+                      style="-fx-background-color: #0f172a;">
+
+                    <padding>
+                        <Insets top="18" right="18"
+                                bottom="18" left="18"/>
+                    </padding>
+
+                </VBox>
+            </content>
+
+        </ScrollPane>
+    </center>
+
+    <!-- STATUS -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #1e293b;
+                     -fx-border-color: #334155;
+                     -fx-border-width: 1 0 0 0;">
+
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label fx:id="statusLabel"
+                   text="Siap menambahkan karakter baru."
+                   style="-fx-text-fill: #94a3b8;
+                          -fx-font-size: 12px;"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
